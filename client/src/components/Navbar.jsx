@@ -28,7 +28,20 @@ export default function Navbar() {
   return (
     <nav className="navbar glass">
       <Link to="/" className="brand" onClick={close}>
-        <span className="brand-mark" aria-hidden>🛡️</span>
+        <span className="brand-mark" aria-hidden>
+          <svg viewBox="0 0 64 64" width="26" height="26">
+            <defs>
+              <linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#2563eb" />
+                <stop offset="0.55" stopColor="#4f46e5" />
+                <stop offset="1" stopColor="#7c3aed" />
+              </linearGradient>
+            </defs>
+            <path d="M32 3 L56 12 V32 C56 47 45 57 32 61 C19 57 8 47 8 32 V12 Z" fill="url(#nbg)" />
+            <path d="M32 20 c-6 0 -10.5 4.5 -10.5 10.5 c0 7.5 10.5 17 10.5 17 s10.5 -9.5 10.5 -17 c0 -6 -4.5 -10.5 -10.5 -10.5 z" fill="#fff" />
+            <circle cx="32" cy="30.5" r="4.6" fill="url(#nbg)" />
+          </svg>
+        </span>
         <span className="brand-text">
           Campus<span>Guard</span>
         </span>

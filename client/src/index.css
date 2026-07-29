@@ -589,3 +589,63 @@ img { max-width: 100%; }
   .cta-band { flex-direction: column; text-align: center; }
   .hero-stat { min-width: 100px; }
 }
+
+/* ==========================================================================
+   Polish — logo, demo badge, entrance animations
+   ========================================================================== */
+.brand-mark { display: inline-flex; align-items: center; filter: drop-shadow(0 2px 4px rgba(37,99,235,0.35)); }
+.brand-mark svg { display: block; }
+
+/* Live-demo badge (frontend-only sample data) */
+.demo-badge {
+  position: fixed; left: 16px; bottom: 16px; z-index: 1150;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+  color: var(--text); text-decoration: none; box-shadow: var(--shadow);
+  transition: transform 0.15s ease;
+}
+.demo-badge:hover { transform: translateY(-2px); }
+.demo-dot { width: 9px; height: 9px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 0 rgba(22,163,74,0.6); animation: pulse-dot 1.8s infinite; }
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgba(22,163,74,0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(22,163,74,0); }
+  100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); }
+}
+
+/* Entrance animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.hero-eyebrow { animation: fade-up 0.5s ease both; }
+.hero-title { animation: fade-up 0.6s ease 0.05s both; }
+.hero-sub { animation: fade-up 0.6s ease 0.12s both; }
+.hero-cta { animation: fade-up 0.6s ease 0.19s both; }
+.hero-stats { animation: fade-up 0.6s ease 0.26s both; }
+.layer-pill { animation: fade-in 0.6s ease both; }
+
+.feature-card { animation: fade-up 0.5s ease both; }
+.feature-card:nth-child(2) { animation-delay: 0.06s; }
+.feature-card:nth-child(3) { animation-delay: 0.12s; }
+.feature-card:nth-child(4) { animation-delay: 0.18s; }
+.feature-card:nth-child(5) { animation-delay: 0.24s; }
+.feature-card:nth-child(6) { animation-delay: 0.30s; }
+
+.stat-card { animation: fade-up 0.45s ease both; }
+.stat-card:nth-child(2) { animation-delay: 0.05s; }
+.stat-card:nth-child(3) { animation-delay: 0.10s; }
+.stat-card:nth-child(4) { animation-delay: 0.15s; }
+.stat-card:nth-child(5) { animation-delay: 0.20s; }
+
+.post-card { animation: fade-up 0.4s ease both; }
+
+/* Slightly richer primary button + card hovers */
+.btn-primary { box-shadow: 0 8px 22px rgba(37, 99, 235, 0.38); }
+.btn-primary:hover { box-shadow: 0 12px 28px rgba(37, 99, 235, 0.5); }
+.feature-card:hover, .stat-card:hover { box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}

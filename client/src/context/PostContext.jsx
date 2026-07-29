@@ -6,7 +6,7 @@ import {
   useCallback,
   useMemo,
 } from 'react';
-import { fetchPosts } from '../services/api.js';
+import { fetchPosts, isDemoMode } from '../services/api.js';
 import { getSocket, connectSocket, disconnectSocket } from '../services/socket.js';
 import { LAYER_ORDER, layerForPost } from '../config/campus.js';
 
@@ -53,7 +53,9 @@ export function PostProvider({ children }) {
   }, [load]);
 
   // Live updates: a lightweight reload whenever the server broadcasts.
+  // Skipped in demo mode (no backend to connect to).
   useEffect(() => {
+    if (isDemoMode()) return;
     connectSocket();
     const socket = getSocket();
     const reload = () => load();

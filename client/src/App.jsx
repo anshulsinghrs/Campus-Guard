@@ -16,6 +16,7 @@ import AnalyticsPage from './pages/AnalyticsPage.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import { usePosts } from './context/PostContext.jsx';
 import { useUI } from './context/UIContext.jsx';
+import { isDemoMode } from './services/api.js';
 
 function Protected({ children, adminOnly = false }) {
   const { user, loading, isAdmin } = useAuth();
@@ -77,6 +78,17 @@ export default function App() {
       )}
       {authOpen && <AuthModal />}
       <Toast />
+      {isDemoMode() && (
+        <a
+          className="demo-badge glass"
+          href="https://github.com/anshulsinghrs/Campus-Guard"
+          target="_blank"
+          rel="noreferrer"
+          title="This is a frontend-only live demo with illustrative sample data"
+        >
+          <span className="demo-dot" /> Live demo · sample data
+        </a>
+      )}
     </div>
   );
 }

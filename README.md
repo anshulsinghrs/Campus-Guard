@@ -11,9 +11,19 @@ administration all work from the same live view of what's happening on campus.
 > transformed from the [Urban Mobility](docs/TRANSFORMATION.md) safety
 > platform — reusing its React/Leaflet frontend and Express/MongoDB backend.
 
+### 🔴 Live demo → **https://anshulsinghrs.github.io/Campus-Guard/**
+
+The live site is the frontend hosted on GitHub Pages. With no backend attached
+it runs on a bundled **sample IIT KGP dataset** (map, feeds, analytics and even
+sign-in all work), so it's fully explorable out of the box. Point it at a real
+backend by setting `VITE_API_URL` and the sample data steps aside automatically.
+
 <p align="center">
   <img src="screenshots/home-light.png" alt="Campus Guard — light theme" width="49%" />
   <img src="screenshots/home-dark.png" alt="Campus Guard — dark theme" width="49%" />
+</p>
+<p align="center">
+  <img src="screenshots/analytics.png" alt="Campus Guard — analytics dashboard" width="80%" />
 </p>
 
 ---
