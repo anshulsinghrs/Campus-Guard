@@ -3,12 +3,16 @@ import react from '@vitejs/plugin-react';
 
 // GitHub Pages serves the site under /<repo>/, so the asset base needs
 // that prefix there. Vercel (and local dev) serve from /. Vercel sets
-// VERCEL=1 in its build env, so flip the base on that without breaking
-// the GitHub Pages deploy already in production.
+// VERCEL=1 in its build env. The base can be overridden at build time via
+// VITE_BASE (the Pages workflow sets it to the repo path automatically).
 const isVercel = process.env.VERCEL === '1';
+let base = process.env.VITE_BASE || (isVercel ? '/' : '/Campus-Guard/');
+// Vite requires the base to start and end with '/'.
+if (!base.startsWith('/')) base = `/${base}`;
+if (!base.endsWith('/')) base = `${base}/`;
 
 export default defineConfig({
-  base: isVercel ? '/' : '/urban_mobility/',
+  base,
   plugins: [react()],
   server: {
     port: 5173,
