@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Campus Guard: a unified campus information, incident-reporting and community-engagement platform"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: "Singh"
+    given-names: "Anshul"
+    affiliation: "Indian Institute of Technology Kharagpur"
+repository-code: "https://github.com/anshulsinghrs/urban_mobility"
+url: "https://github.com/anshulsinghrs/urban_mobility"
+license: MIT
+version: "1.0.0"
+keywords:
+  - campus safety
+  - incident reporting
+  - community engagement
+  - participatory mapping
+  - OpenStreetMap
+  - IIT Kharagpur

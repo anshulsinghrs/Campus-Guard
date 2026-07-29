@@ -1,0 +1,54 @@
+# Render Blueprint — Campus Guard API (free-tier friendly).
+#
+# Provisions:
+#   - campus-guard-api : Node/Express on Render Free (web service)
+#
+# Not provisioned here (provide separately):
+#   - MongoDB  : use MongoDB Atlas Free (M0) and set MONGO_URI below.
+#   - Frontend : build with `npm run build` in client/ and host the static
+#                dist/ on GitHub Pages, Vercel or Render Static.
+#
+# Free-tier notes:
+#   1. Services sleep after ~15 min idle; the next request cold-starts
+#      (~30-60 s).
+#   2. No persistent disk on Free — uploaded images under server/uploads
+#      are lost on redeploy. Move to Cloudinary/S3 for durable storage.
+#
+# Env vars marked `sync: false` are prompted for on import.
+
+services:
+  - type: web
+    name: campus-guard-api
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: MONGO_URI
+        sync: false            # paste your Atlas connection string
+      - key: CLIENT_URL
+        sync: false            # e.g. https://your-frontend.vercel.app
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: REQUIRE_EMAIL_VERIFY
+        value: "false"
+      - key: CAMPUS_NAME
+        value: IIT Kharagpur
+      - key: CAMPUS_LAT
+        value: "22.3190"
+      - key: CAMPUS_LNG
+        value: "87.3091"
+      - key: CAMPUS_ZOOM
+        value: "15"
+      - key: MAX_FILE_SIZE_MB
+        value: "5"
