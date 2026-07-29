@@ -1,5 +1,11 @@
 name: Deploy to GitHub Pages
 
+# IMPORTANT: this workflow only works once GitHub Pages is enabled with
+# "GitHub Actions" as the source:
+#   Settings → Pages → Build and deployment → Source → "GitHub Actions"
+# That one-time toggle cannot be done by the workflow token (GitHub blocks
+# it), so it must be set in the repo settings first.
+
 on:
   push:
     branches: [ main ]
@@ -10,13 +16,18 @@ permissions:
   pages: write
   id-token: write
 
+# Allow one concurrent deployment.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -24,43 +35,19 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
-
-      - name: Setup Pages
-        id: pages
-        # enablement: true turns GitHub Pages on automatically (source =
-        # GitHub Actions) so no manual settings toggle is required. Also
-        # exposes base_path so Vite can emit correct asset URLs for the
-        # /<repo>/ sub-path.
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
+          node-version: '20'
 
       - name: Install dependencies
         working-directory: ./client
         run: npm install
 
-      - name: Verify VITE_API_URL is set
-        # Warn (don't hard-fail) when the secret is missing. The frontend
-        # also supports a runtime override via public/config.js, so a
-        # missing secret no longer guarantees a broken deploy — but it's
-        # still the supported path and worth flagging loudly.
-        run: |
-          if [ -z "${{ secrets.VITE_API_URL }}" ]; then
-            echo "::warning::VITE_API_URL secret is not set."
-            echo "Either add the Render backend URL at:"
-            echo "  Settings → Secrets and variables → Actions → New repository secret"
-            echo "  Name:  VITE_API_URL"
-            echo "  Value: https://<your-render-service>.onrender.com"
-            echo "or edit client/public/config.js (or dist/config.js post-deploy)"
-            echo "to set window.__CAMPUS_GUARD_CONFIG__.apiUrl."
-          fi
-
       - name: Build React app
         working-directory: ./client
         env:
+          # Base path for the /<repo>/ Pages sub-path. vite.config.js defaults
+          # to /Campus-Guard/ already; override here if the repo is renamed.
+          VITE_BASE: /Campus-Guard/
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
-          VITE_BASE: ${{ steps.pages.outputs.base_path }}
           VITE_CAMPUS_NAME: ${{ vars.VITE_CAMPUS_NAME || 'IIT Kharagpur' }}
           VITE_CAMPUS_LAT: ${{ vars.VITE_CAMPUS_LAT || '22.3190' }}
           VITE_CAMPUS_LNG: ${{ vars.VITE_CAMPUS_LNG || '87.3091' }}
@@ -68,12 +55,8 @@ jobs:
         run: npm run build
 
       - name: Write runtime config
-        # Overwrite the static config.js shipped under dist/ with the
-        # secret's value. This means the API URL lives in a small,
-        # post-deploy-editable file rather than only inside a hashed JS
-        # chunk, so rotating the backend URL doesn't require a rebuild.
-        # JSON-encoding the URL via `jq -Rn` avoids any quote-escaping
-        # surprises if the secret ever contains unusual characters.
+        # Overwrite the static config.js shipped under dist/ with the API URL
+        # secret, so it can be edited post-deploy without a rebuild.
         env:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
         run: |
@@ -83,7 +66,6 @@ jobs:
             echo "  apiUrl: ${API_URL_JSON},"
             echo "};"
           } > ./client/dist/config.js
-          echo "Wrote dist/config.js (apiUrl set: $([ -n "${VITE_API_URL}" ] && echo yes || echo no))"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -93,5 +75,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        env:
-          FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
