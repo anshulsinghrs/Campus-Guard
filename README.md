@@ -40,6 +40,11 @@ backend by setting `VITE_API_URL` and the sample data steps aside automatically.
 - **📢 Notice Board** — administration & security publish official notices
   (power shutdowns, road closures, emergencies…).
 - **🎒 Lost & Found** — report lost or found items and reunite them.
+- **📸 TSG on Instagram** — live activity from the
+  [Technology Students' Gymkhana](https://www.instagram.com/tsg.iitkharagpur)
+  Instagram account, pulled in via the Instagram Graph API and **placed on
+  the campus map at its proper venue** — each caption is geocoded to a real
+  IIT KGP location (Netaji Auditorium, Tata Sports Complex, the halls…).
 - **📊 Dashboard & Analytics** — live KPIs, recent activity, and charts
   (by category, status, monthly trend, hotspots, top reporters).
 - **🛡️ Admin console** — moderation, status workflow, user role management
@@ -54,7 +59,7 @@ backend by setting `VITE_API_URL` and the sample data steps aside automatically.
 | Incidents (Safety) | 🔴 Red | | Construction | 🟠 Orange |
 | Infrastructure | 🔵 Blue | | Lost & Found | 🟣 Purple |
 | Events | 🟢 Green | | Notices | 🟡 Yellow |
-| Community | 🟢 Teal | | | |
+| Community | 🟢 Teal | | TSG on Instagram | 🌸 Pink |
 
 ---
 
@@ -107,6 +112,24 @@ docker compose up --build     # → http://localhost:8080
 | `security@campusguard.in` | Security |
 | `aarav@kgpian.iitkgp.ac.in` | Student |
 
+### 📸 Connecting the live TSG Instagram feed
+
+The **TSG Feed** page and the map's *TSG on Instagram* layer show a curated
+sample of TSG activity out of the box. To stream **live** posts, give the
+backend an Instagram Graph API token (in `server/.env`):
+
+```bash
+INSTAGRAM_ACCESS_TOKEN=<long-lived Graph API token>
+INSTAGRAM_USER_ID=me            # or a specific IG user id
+INSTAGRAM_HANDLE=tsg.iitkharagpur
+```
+
+The server fetches recent media (`GET /api/instagram/feed`, cached 15 min),
+geocodes each caption to a campus venue, and the frontend drops a 📸 pin at
+that location. Instagram only exposes a token owner's *own* media, so use the
+TSG account's token. With no token set, the endpoint reports
+`configured: false` and the app falls back to the sample feed.
+
 ---
 
 ## 📁 Project structure
@@ -117,15 +140,17 @@ campus-guard/
 │   └── src/
 │       ├── config/campus.js    # taxonomy: layers, colours, categories
 │       ├── context/            # Auth, Post, Theme, UI providers
-│       ├── services/           # api.js (axios), socket.js
+│       ├── services/           # api.js (axios), socket.js, instagram.js (TSG feed)
 │       ├── components/         # Navbar, MapView, Sidebar, forms, cards…
-│       ├── pages/              # Home, Map, Report, Events, Notices,
-│       │                       #   LostFound, Dashboard, Profile, Admin, Analytics
+│       ├── pages/              # Home, Map, Report, Events, Notices, LostFound,
+│       │                       #   TSG Feed, Dashboard, Profile, Admin, Analytics
 │       └── utils/
 └── server/                     # Express + MongoDB API
     ├── models/                 # CampusPost, User, Building, Department
     ├── controllers/            # postController, adminController, authController
-    ├── routes/                 # posts, events, notices, lostfound, campus, auth, admin
+    ├── services/               # email, instagram (Graph API + venue geocoder)
+    ├── routes/                 # posts, events, notices, lostfound, campus,
+    │                           #   instagram, auth, admin
     ├── middleware/             # auth (JWT + roles), upload (multer+sharp)
     ├── config/db.js            # Mongoose connection
     └── seed.js                 # IIT Kharagpur demo data

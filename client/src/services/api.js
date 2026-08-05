@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { demoStore, DEMO_BUILDINGS } from './demo.js';
+import { buildInstagramDemoFeed } from './instagram.js';
 
 // Campus Guard API client.
 //
@@ -150,6 +151,12 @@ export const createLostFound = (formData) =>
     () => api.post('/lost-found', formData, { headers: { 'Content-Type': 'multipart/form-data' } }).then((r) => r.data),
     () => demoStore.create({ ...toObj(formData), type: 'lost_found' })
   );
+
+// ---------- TSG Instagram activity feed ----------
+// Live posts come from the backend (Instagram Graph API); the demo fallback
+// serves a curated TSG feed so the map + feed page are populated offline.
+export const fetchInstagram = () =>
+  guard(() => api.get('/instagram/feed').then((r) => r.data), () => buildInstagramDemoFeed());
 
 // ---------- Dashboard / analytics ----------
 export const fetchSummary = () =>

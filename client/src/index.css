@@ -649,3 +649,63 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; }
 }
+
+/* ==========================================================================
+   TSG Instagram feed
+   ========================================================================== */
+.ig-gradient,
+.btn-ig {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #fff;
+}
+.btn-ig { border: none; box-shadow: 0 8px 22px rgba(220, 39, 67, 0.4); }
+.btn-ig:hover { box-shadow: 0 12px 28px rgba(220, 39, 67, 0.55); filter: brightness(1.05); }
+.ig-handle-link { color: #dc2743; font-weight: 600; }
+:root[data-theme='dark'] .ig-handle-link { color: #f472b6; }
+
+.ig-note {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 15px; border-radius: var(--radius-sm); margin-bottom: 20px;
+  border: 1px solid var(--border); font-size: 0.86rem; color: var(--text-2);
+}
+.ig-note code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: 0.82em; }
+
+.ig-grid {
+  display: grid; gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.ig-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--radius); border: 1px solid var(--border);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  animation: fade-up 0.4s ease both;
+}
+.ig-card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16); }
+.ig-card-media {
+  position: relative; border: none; padding: 0; cursor: pointer;
+  aspect-ratio: 1 / 1; width: 100%; display: block; overflow: hidden;
+  background: linear-gradient(135deg, #f0943322, #cc236622, #bc188833);
+}
+.ig-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ig-card-media-ph {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; font-size: 3.2rem;
+}
+.ig-badge-media {
+  position: absolute; top: 8px; right: 8px; width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.55); color: #fff; border-radius: 8px; font-size: 0.8rem;
+}
+.ig-card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ig-card-caption {
+  font-size: 0.9rem; font-weight: 600; line-height: 1.35; cursor: pointer;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ig-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+.ig-loc { color: var(--accent); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ig-card-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 0.76rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; margin-top: auto;
+}
+.ig-open { color: #dc2743; font-weight: 600; }
+:root[data-theme='dark'] .ig-open { color: #f472b6; }

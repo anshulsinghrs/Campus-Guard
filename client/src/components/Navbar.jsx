@@ -12,6 +12,7 @@ const LINKS = [
   { to: '/events', label: 'Events' },
   { to: '/notices', label: 'Notices' },
   { to: '/lost-found', label: 'Lost & Found' },
+  { to: '/tsg', label: 'TSG Feed' },
   { to: '/analytics', label: 'Analytics' },
 ];
 

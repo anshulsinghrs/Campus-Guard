@@ -9,6 +9,7 @@ import ReportPage from './pages/ReportPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
 import NoticesPage from './pages/NoticesPage.jsx';
 import LostFoundPage from './pages/LostFoundPage.jsx';
+import InstagramPage from './pages/InstagramPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="/events" element={<EventsPage />} />
           <Route path="/notices" element={<NoticesPage />} />
           <Route path="/lost-found" element={<LostFoundPage />} />
+          <Route path="/tsg" element={<InstagramPage />} />
           <Route
             path="/dashboard"
             element={

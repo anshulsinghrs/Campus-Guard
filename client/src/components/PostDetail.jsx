@@ -17,8 +17,15 @@ export default function PostDetail({ post: initial, onClose }) {
   const [comment, setComment] = useState('');
   const [busy, setBusy] = useState(false);
 
-  // Fetch the full record (comments, populated refs) on open.
+  const isSocial = post._source === 'instagram' || post.type === 'social';
+
+  // Fetch the full record (comments, populated refs) on open. Instagram feed
+  // items are external and already complete — there's no /posts/:id to fetch.
   useEffect(() => {
+    if (initial._source === 'instagram' || initial.type === 'social') {
+      setPost(initial);
+      return;
+    }
     api.fetchPost(initial._id).then(setPost).catch(() => {});
   }, [initial._id]);
 
@@ -93,6 +100,17 @@ export default function PostDetail({ post: initial, onClose }) {
 
         <div className="detail-grid">
           {post.locationName && <Info label="Location" value={post.locationName} />}
+          {isSocial && (
+            <>
+              <Info label="Posted by" value={`@${post.handle || 'tsg.iitkharagpur'}`} />
+              {post.permalink && (
+                <Info
+                  label="Source"
+                  value={<a href={post.permalink} target="_blank" rel="noreferrer">View on Instagram ↗</a>}
+                />
+              )}
+            </>
+          )}
           {post.type === 'event' && (
             <>
               {post.organizer && <Info label="Organizer" value={post.organizer} />}
@@ -108,21 +126,35 @@ export default function PostDetail({ post: initial, onClose }) {
             <Info label="Valid until" value={formatDateTime(post.validUntil)} />
           )}
           {post.contactInfo && <Info label="Contact" value={post.contactInfo} />}
-          <Info label="Reported" value={`${timeAgo(post.createdAt)} · ${post.isAnonymous ? 'Anonymous' : post.createdByName || 'Campus'}`} />
+          <Info
+            label={isSocial ? 'Posted' : 'Reported'}
+            value={`${timeAgo(post.createdAt)} · ${post.isAnonymous ? 'Anonymous' : post.createdByName || 'Campus'}`}
+          />
         </div>
+
+        {/* Instagram source CTA */}
+        {isSocial && post.permalink && (
+          <div className="detail-actions">
+            <a className="btn btn-primary btn-ig" href={post.permalink} target="_blank" rel="noreferrer">
+              📸 Open on Instagram ↗
+            </a>
+          </div>
+        )}
 
         {/* Engagement */}
-        <div className="detail-actions">
-          <button className={`chip-btn ${upvoted ? 'active' : ''}`} onClick={onUpvote}>
-            👍 {post.upvotedBy?.length || 0}
-          </button>
-          <button className={`chip-btn ${bookmarked ? 'active' : ''}`} onClick={onBookmark}>
-            {bookmarked ? '🔖 Saved' : '🔖 Save'}
-          </button>
-        </div>
+        {!isSocial && (
+          <div className="detail-actions">
+            <button className={`chip-btn ${upvoted ? 'active' : ''}`} onClick={onUpvote}>
+              👍 {post.upvotedBy?.length || 0}
+            </button>
+            <button className={`chip-btn ${bookmarked ? 'active' : ''}`} onClick={onBookmark}>
+              {bookmarked ? '🔖 Saved' : '🔖 Save'}
+            </button>
+          </div>
+        )}
 
         {/* Staff status controls */}
-        {isAdmin && post.type !== 'event' && post.type !== 'notice' && (
+        {!isSocial && isAdmin && post.type !== 'event' && post.type !== 'notice' && (
           <div className="detail-staff">
             <span className="detail-staff-label">Update status:</span>
             {Object.keys(STATUS_META).map((s) => (
@@ -139,6 +171,7 @@ export default function PostDetail({ post: initial, onClose }) {
         )}
 
         {/* Comments */}
+        {!isSocial && (
         <div className="detail-comments">
           <h4>Comments ({post.comments?.length || 0})</h4>
           <ul className="comment-list">
@@ -166,6 +199,7 @@ export default function PostDetail({ post: initial, onClose }) {
             <button className="btn btn-primary btn-sm" disabled={busy || !comment.trim()}>Post</button>
           </form>
         </div>
+        )}
       </div>
     </Modal>
   );

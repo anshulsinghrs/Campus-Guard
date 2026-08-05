@@ -22,7 +22,9 @@ const MARKER_SIZE = 32;
 function buildIcon(post) {
   const color = colorForPost(post);
   const emoji =
-    post.type === 'event'
+    post._source === 'instagram' || post.type === 'social'
+      ? '📸'
+      : post.type === 'event'
       ? '🎉'
       : post.type === 'notice'
       ? '📢'

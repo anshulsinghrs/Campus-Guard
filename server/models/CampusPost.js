@@ -109,6 +109,7 @@ const LAYERS = [
   'lost_found',
   'construction',
   'community',
+  'instagram',
 ];
 
 /**

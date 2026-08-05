@@ -23,6 +23,7 @@ const eventRoutes = require('./routes/events');
 const noticeRoutes = require('./routes/notices');
 const lostFoundRoutes = require('./routes/lostfound');
 const campusRoutes = require('./routes/campus');
+const instagramRoutes = require('./routes/instagram');
 const configRoutes = require('./routes/config');
 const adminRoutes = require('./routes/admin');
 const errorHandler = require('./middleware/errorHandler');
@@ -136,6 +137,7 @@ app.use('/api/events', eventRoutes);
 app.use('/api/notices', noticeRoutes);
 app.use('/api/lost-found', lostFoundRoutes);
 app.use('/api/campus', campusRoutes);
+app.use('/api/instagram', instagramRoutes);
 app.use('/api/config', configRoutes);
 app.use('/api/admin', adminRoutes);
 

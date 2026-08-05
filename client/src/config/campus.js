@@ -26,6 +26,7 @@ export const LAYERS = {
   lost_found: { key: 'lost_found', label: 'Lost & Found', color: '#7c3aed', icon: '🎒' },
   notices: { key: 'notices', label: 'Notices', color: '#eab308', icon: '📢' },
   community: { key: 'community', label: 'Community', color: '#0d9488', icon: '💬' },
+  instagram: { key: 'instagram', label: 'TSG on Instagram', color: '#e1306c', icon: '📸' },
 };
 
 export const LAYER_ORDER = [
@@ -36,6 +37,7 @@ export const LAYER_ORDER = [
   'notices',
   'lost_found',
   'community',
+  'instagram',
 ];
 
 // ----- Post types -----
@@ -146,6 +148,7 @@ const COMMUNITY = ['book_exchange', 'study_group', 'lost_found'];
 export function layerForPost(post) {
   if (post.layer && LAYERS[post.layer]) return post.layer;
   const { type, category } = post;
+  if (type === 'social') return 'instagram';
   if (type === 'event') return 'events';
   if (type === 'notice') return 'notices';
   if (type === 'lost_found') return 'lost_found';
@@ -161,11 +164,18 @@ export function colorForPost(post) {
   return LAYERS[layerForPost(post)]?.color || '#64748b';
 }
 
+// Social / Instagram categories (TSG activity feed).
+export const SOCIAL_CATEGORIES = [
+  { key: 'instagram', label: 'TSG Post', icon: '📸' },
+  { key: 'announcement', label: 'Announcement', icon: '📣' },
+];
+
 // Flat lookup: category key -> { label, icon }
 const CATEGORY_LOOKUP = {};
 CATEGORY_GROUPS.forEach((g) => g.categories.forEach((c) => (CATEGORY_LOOKUP[c.key] = c)));
 EVENT_CATEGORIES.forEach((c) => (CATEGORY_LOOKUP[c.key] = c));
 NOTICE_CATEGORIES.forEach((c) => (CATEGORY_LOOKUP[c.key] = c));
+SOCIAL_CATEGORIES.forEach((c) => (CATEGORY_LOOKUP[c.key] = c));
 
 export function categoryLabel(key) {
   return CATEGORY_LOOKUP[key]?.label || prettify(key);
@@ -182,6 +192,7 @@ export function typeLabel(type) {
       notice: 'Notice',
       lost_found: 'Lost & Found',
       maintenance: 'Maintenance',
+      social: 'TSG · Instagram',
     }[type] || prettify(type)
   );
 }

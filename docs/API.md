@@ -54,6 +54,18 @@ Statuses: `open, acknowledged, in_progress, resolved, closed, rejected`.
 | GET    | `/campus/departments`      | Departments |
 | GET    | `/campus/search?q=`        | Unified search → `{ results: [{ label, lat, lng, kind }] }` |
 
+## TSG Instagram feed
+
+| Method | Path                    | Auth | Description |
+|--------|-------------------------|------|-------------|
+| GET    | `/instagram/feed`       | —    | Recent TSG Instagram posts, normalised to the CampusPost shape and geocoded to a campus venue. Query: `refresh=1` bypasses the 15-min cache. |
+
+Returns `{ configured, account: { handle, name, url }, count, posts }`. Each
+post carries `_source: "instagram"`, `layer: "instagram"`, a resolved
+`locationName`/`location` (GeoJSON), `permalink` and `mediaType`. When
+`INSTAGRAM_ACCESS_TOKEN` is unset the response is `{ configured: false,
+posts: [] }` and the frontend serves its curated sample feed.
+
 ## Admin (all require staff)
 
 | Method | Path                          | Description |

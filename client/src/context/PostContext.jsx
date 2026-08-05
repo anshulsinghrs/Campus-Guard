@@ -6,7 +6,7 @@ import {
   useCallback,
   useMemo,
 } from 'react';
-import { fetchPosts, isDemoMode } from '../services/api.js';
+import { fetchPosts, fetchInstagram, isDemoMode } from '../services/api.js';
 import { getSocket, connectSocket, disconnectSocket } from '../services/socket.js';
 import { LAYER_ORDER, layerForPost } from '../config/campus.js';
 
@@ -39,8 +39,16 @@ export function PostProvider({ children }) {
       const params = {};
       if (filters.from) params.from = filters.from;
       if (filters.to) params.to = filters.to;
-      const data = await fetchPosts(params);
-      setPosts(data.posts || []);
+      // Load campus posts and the TSG Instagram feed in parallel, then merge
+      // so social activity appears on the map at its resolved campus location
+      // alongside reports, events and notices. A failing feed never blocks
+      // the core posts.
+      const [data, ig] = await Promise.all([
+        fetchPosts(params),
+        fetchInstagram().catch(() => ({ posts: [] })),
+      ]);
+      const instaPosts = (ig.posts || []).map((p) => ({ ...p, layer: 'instagram' }));
+      setPosts([...(data.posts || []), ...instaPosts]);
     } catch (err) {
       setError(err.response?.data?.error || err.message);
     } finally {
